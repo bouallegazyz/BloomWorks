@@ -1,0 +1,31 @@
+import { Router } from 'express';
+import { authRouter } from './auth.routes.js';
+import { userRouter } from './user.routes.js';
+import { projectRouter, publicProjectRouter } from './project.routes.js';
+import { designRouter } from './design.routes.js';
+import { modelRouter } from './model.routes.js';
+import { galleryRouter } from './gallery.routes.js';
+import { interiorRouter } from './interior.routes.js';
+import { tourRouter } from './tour.routes.js';
+import { technologyRouter } from './technology.routes.js';
+import { amenityRouter } from './amenity.routes.js';
+import { documentRouter } from './document.routes.js';
+import { commentRouter } from './comment.routes.js';
+import { mediaRouter } from './media.routes.js';
+
+export const apiRouter = Router();
+
+apiRouter.use('/auth', authRouter);
+apiRouter.use('/users', userRouter);
+apiRouter.use('/projects', projectRouter);
+apiRouter.use('/designs', designRouter);
+apiRouter.use('/models', modelRouter);
+apiRouter.use('/galleries', galleryRouter);
+apiRouter.use('/interiors', interiorRouter);
+apiRouter.use('/tours', tourRouter);
+apiRouter.use('/technologies', technologyRouter);
+apiRouter.use('/amenities', amenityRouter);
+apiRouter.use('/documents', documentRouter);
+apiRouter.use('/comments', commentRouter);
+apiRouter.use('/media', mediaRouter);
+apiRouter.use('/public/projects', publicProjectRouter);
