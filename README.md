@@ -41,14 +41,6 @@ npm run dev                 # API sur http://localhost:4000
 cd client && npm run dev    # http://localhost:5173
 ```
 
-### Comptes de démonstration (seed)
-
-| Rôle    | Email               | Mot de passe |
-| ------- | ------------------- | ------------ |
-| admin   | admin@bloomworks.test | admin1234    |
-| designer| lina@bloomworks.test  | design1234   |
-| designer| yanis@bloomworks.test | design1234  |
-
 Front : `http://localhost:5173/connexion` · Admin : `http://localhost:5173/admin` (ajouté au menu une fois connecté).
 
 ## Configuration
