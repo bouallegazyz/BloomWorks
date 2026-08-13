@@ -55,22 +55,6 @@ JWT_SECRET=$(node -e "console.log(require('crypto').randomBytes(32).toString('he
   docker compose up --build
 ```
 
-### Comptes de démonstration (seed)
-
-| Rôle     | Email                 | Mot de passe |
-| -------- | --------------------- | ------------ |
-| admin    | admin@bloomworks.test | admin1234    |
-| designer | lina@bloomworks.test  | design1234   |
-| designer | yanis@bloomworks.test | design1234   |
-
-> Ces mots de passe sont réservés à la démonstration locale. Ils sont plus courts
-> que le minimum de 12 caractères imposé à la création de compte : le seed écrit
-> directement en base et ne passe pas par les validateurs HTTP.
-
-Front : `http://localhost:5173/connexion` · Admin : `http://localhost:5173/admin` (ajouté au menu une fois connecté).
-
-## Configuration
-
 Toutes les variables sont décrites dans [`.env.example`](.env.example). Les principales :
 
 | Variable           | Rôle                            | Défaut                                 |
