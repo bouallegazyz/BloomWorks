@@ -12,7 +12,6 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { conflict, forbidden, unauthorized } from '../utils/ApiError.js';
 import { signAccessToken, verifyRefreshToken } from '../utils/jwt.js';
 import { env } from '../config/env.js';
-import { ROLES } from '../types/index.js';
 
 export const publicUser = (user) => ({
   id: user._id.toString(),
@@ -25,21 +24,44 @@ export const publicUser = (user) => ({
   lastLoginAt: user.lastLoginAt,
 });
 
+/**
+ * Amorcage du premier administrateur, et rien d'autre.
+ *
+ * Cette route est publique par necessite : sans elle, une instance neuve n'a
+ * aucun moyen de creer son premier compte. Elle est donc strictement limitee au
+ * cas « base sans aucun utilisateur » :
+ *
+ *   - le role n'est jamais lu depuis la requete (il est absent de
+ *     `registerSchema`), il vaut toujours `admin` ;
+ *   - des qu'un utilisateur existe, la route repond 403 et la creation de
+ *     comptes passe exclusivement par POST /api/users, reserve aux admins.
+ *
+ * Auparavant le role venait du corps de la requete : n'importe qui pouvait
+ * s'attribuer `admin` sans authentification, a tout moment.
+ */
 export const register = asyncHandler(async (req, res) => {
-  const { name, email, password, role = 'designer', title } = req.body;
-  const existing = await User.findOne({ email });
-  if (existing) throw conflict('Un compte existe deja avec cet email');
+  const { name, email, password, title } = req.body;
 
-  const count = await User.countDocuments();
-  const effectiveRole = count === 0 ? 'admin' : ROLES.includes(role) ? role : 'designer';
-  const passwordHash = await hashPassword(password);
+  if ((await User.countDocuments()) > 0) {
+    throw forbidden('Amorcage deja effectue : demandez a un administrateur de creer le compte');
+  }
+
   const user = await User.create({
     name,
     email,
-    passwordHash,
-    role: effectiveRole,
+    passwordHash: await hashPassword(password),
+    role: 'admin',
     title: title ?? '',
   });
+
+  // Course entre deux amorcages concurrents : si un autre compte est apparu
+  // entre le comptage et l'insertion, on retire le notre plutot que de laisser
+  // deux administrateurs non voulus.
+  if ((await User.countDocuments()) > 1) {
+    await User.deleteOne({ _id: user._id });
+    throw conflict('Amorcage concurrent detecte, reessayez');
+  }
+
   res.status(201).json({ user: publicUser(user) });
 });
 

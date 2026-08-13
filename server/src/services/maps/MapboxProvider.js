@@ -7,7 +7,9 @@ export class MapboxProvider {
     return Boolean(env.map.apiKey);
   }
 
-  staticUrl({ lat, lng, zoom = 14, width = 1200, height = 630, markers = [] }) {
+  // `zoom` reste accepte pour ne casser aucun appelant, mais l'URL statique
+  // laisse Mapbox cadrer via `/auto/` : la valeur n'est donc jamais lue.
+  staticUrl({ lat, lng, zoom: _zoom = 14, width = 1200, height = 630, markers = [] }) {
     if (!this.isConfigured()) return null;
     const markerGeoms = markers.length
       ? markers.map((m) => `pin-s+ff0000(${m.lng},${m.lat})`).join(',')

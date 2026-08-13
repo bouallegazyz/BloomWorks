@@ -12,7 +12,6 @@ export function AuthProvider({ children }) {
     try {
       const res = await api.post('/api/auth/refresh', {}, { allow: [401] });
       if (res._status === 401) {
-        // eslint-disable-next-line no-console
         console.info('Session expiree');
       } else {
         localStorage.setItem('bloomworks_token', res.accessToken);

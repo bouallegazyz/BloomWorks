@@ -1,8 +1,17 @@
 node_modules/
 dist/
+coverage/
+
+# Medias televerses en stockage local
 server/uploads/
+
+# Secrets. `.env.example` reste volontairement versionne : le README demande de
+# le copier, il ne doit donc jamais etre ignore — ce qui etait le cas avant.
+.env
+.env.*
+!.env.example
 server/.env
 client/.env
+
 *.log
-.DS_Store.env
-.env.example
+.DS_Store

@@ -9,7 +9,10 @@ export class OpenStreetMapProvider {
     return null;
   }
 
-  embedUrl(lat, lng, zoom = 14) {
+  // `_zoom` est ignore : le cadrage vient du bbox calcule ci-dessous. Le
+  // parametre reste dans la signature pour rester interchangeable avec
+  // MapboxProvider.embedUrl, qui l'utilise reellement.
+  embedUrl(lat, lng, _zoom = 14) {
     const bbox = `${lng - 0.02},${lat - 0.01},${lng + 0.02},${lat + 0.01}`;
     return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
   }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, Loader2, Plus, Trash2, Upload, X, GripVertical } from 'lucide-react';
+import { ArrowLeft, Check, Loader2, Trash2, Upload, X, GripVertical } from 'lucide-react';
 import { api } from '../../api/client.js';
 import Loader, { StateBlock } from '../../components/Loader.jsx';
 import { Field, Input, Textarea, Select, Toggle } from '../../components/admin/ui.jsx';

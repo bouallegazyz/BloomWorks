@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal.jsx';
 import { CATEGORY_LABELS } from '../lib/media.js';

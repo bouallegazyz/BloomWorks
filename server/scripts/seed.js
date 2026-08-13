@@ -110,7 +110,9 @@ async function seed() {
     assignedDesigners: [designer2._id],
   });
 
-  const project3 = await Project.create({
+  // Aucun rattachement ulterieur ne vise ce projet : on ne conserve pas de
+  // reference, seule la creation compte.
+  await Project.create({
     title: 'Éco-District Tamaris',
     slug: 'eco-district-tamaris',
     reference: 'URB-2024-089',

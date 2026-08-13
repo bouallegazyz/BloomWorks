@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Une nouvelle poussee sur une meme branche annule le run precedent encore en
+# cours : inutile de payer deux fois la meme verification.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests serveur
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
+
+      - name: Tests
+        # Aucun service MongoDB n'est declare : la suite demarre sa propre
+        # instance en memoire (mongodb-memory-server).
+        run: npm test --workspace=server
+        env:
+          NODE_ENV: test
+          JWT_SECRET: secret-de-ci-suffisamment-long-pour-la-validation
+
+  build:
+    name: Build client
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-dist
+          path: client/dist
+          retention-days: 7
+
+  audit:
+    name: Audit des dependances
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installation
+        run: npm ci
+
+      - name: Vulnerabilites connues
+        # Seules les failles hautes et critiques font echouer la CI : le bruit
+        # des avis mineurs finirait par faire ignorer ce job.
+        run: npm audit --audit-level=high

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, FolderKanban, Rocket, Eye, PenLine, Boxes, Users as UsersIcon, AlertTriangle } from 'lucide-react';
+import { ArrowUpRight, FolderKanban, Rocket, PenLine, Boxes, Users as UsersIcon, AlertTriangle } from 'lucide-react';
 import { api } from '../../api/client.js';
 import Loader, { StateBlock } from '../../components/Loader.jsx';
 import { StatusBadge } from '../../components/admin/ui.jsx';

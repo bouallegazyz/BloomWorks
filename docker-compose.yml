@@ -1,0 +1,49 @@
+# Pile complete de developpement / preproduction : API + MongoDB.
+#
+#   JWT_SECRET=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))") \
+#     docker compose up --build
+#
+# `JWT_SECRET` n'a volontairement aucune valeur par defaut : un secret de repli
+# finirait tot ou tard par se retrouver en production.
+
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    ports:
+      - '${PORT:-4000}:4000'
+    environment:
+      NODE_ENV: production
+      PORT: '4000'
+      MONGODB_URI: mongodb://mongo:27017/bloomworks
+      JWT_SECRET: ${JWT_SECRET:?definir JWT_SECRET (32 caracteres minimum)}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:5173}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:4000}
+      STORAGE_PROVIDER: local
+      UPLOAD_DIR: /app/server/uploads
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - uploads:/app/server/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    # L'API ne demarre qu'une fois la base reellement prete a repondre : avec
+    # `depends_on` seul, elle echouerait sur une connexion refusee.
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping")']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  uploads:
+  mongo-data:

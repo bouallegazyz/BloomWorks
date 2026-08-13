@@ -1,11 +1,13 @@
 import { z } from 'zod';
-import { ROLES } from '../types/index.js';
 
+// `role` est volontairement absent de ce schema : /auth/register n'amorce que le
+// tout premier compte administrateur (voir auth.controller.js). Accepter un role
+// fourni par le client permettait a n'importe qui de se creer un compte admin
+// sans authentification.
 export const registerSchema = z.object({
   name: z.string().min(2, 'Nom trop court').max(80),
   email: z.string().email('Email invalide'),
-  password: z.string().min(8, '8 caracteres minimum'),
-  role: z.enum(ROLES).default('designer'),
+  password: z.string().min(12, '12 caracteres minimum'),
   title: z.string().optional(),
 });
 

@@ -7,7 +7,7 @@ import {
   useProgress,
 } from '@react-three/drei';
 import * as THREE from 'three';
-import { RotateCcw, ZoomIn, Move3d, Maximize } from 'lucide-react';
+import { RotateCcw, ZoomIn, Move3d } from 'lucide-react';
 import ErrorBoundary from './ErrorBoundary.jsx';
 
 function FittedModel({ url }) {

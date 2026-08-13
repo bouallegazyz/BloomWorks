@@ -1,0 +1,24 @@
+# Contexte de build : tout ce qui n'est pas necessaire est exclu, d'abord pour
+# la vitesse, surtout pour ne jamais faire entrer un secret dans une couche.
+.git
+.github
+node_modules
+**/node_modules
+client/dist
+coverage
+
+# Secrets : `server/.env` copie dans une couche resterait lisible dans l'image.
+.env
+.env.*
+!.env.example
+server/.env
+client/.env
+
+server/uploads
+test-uploads
+**/*.test.js
+*.log
+.DS_Store
+.vscode
+README.md
+cahier-des-charges.md

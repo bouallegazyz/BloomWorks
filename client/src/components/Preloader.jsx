@@ -35,7 +35,7 @@ export default function Preloader() {
               transition={{ delay: 0.1, duration: 0.6 }}
               className="flex items-center justify-center"
             >
-              <BloomworksLogo size={90} showText={true} />
+              <BloomworksLogo size={90} />
             </motion.p>
             <div className="mt-6 h-px w-40 overflow-hidden bg-white/10">
               <motion.div

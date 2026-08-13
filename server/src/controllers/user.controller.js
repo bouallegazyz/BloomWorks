@@ -4,9 +4,14 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { badRequest, notFound } from '../utils/ApiError.js';
 import { ROLES } from '../types/index.js';
 
+/** Neutralise les metacaracteres d'une recherche utilisateur avant $regex. */
+const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const stripHash = (user) => {
   const obj = user.toObject ? user.toObject() : user;
-  const { passwordHash, ...rest } = obj;
+  // `_passwordHash` n'est jamais lu : la destructuration sert uniquement a
+  // ecarter le hash de l'objet renvoye au client.
+  const { passwordHash: _passwordHash, ...rest } = obj;
   return { ...rest, id: obj._id.toString() };
 };
 
@@ -18,9 +23,13 @@ export const listUsers = asyncHandler(async (req, res) => {
 
   const filter = {};
   if (q) {
+    // `q` etait injecte tel quel dans $regex : une recherche comme "(a+)+$"
+    // suffit a bloquer la boucle d'evenements du serveur entier (ReDoS). On
+    // echappe les metacaracteres pour ne chercher qu'un libelle litteral.
+    const needle = escapeRegex(q);
     filter.$or = [
-      { name: { $regex: q, $options: 'i' } },
-      { email: { $regex: q, $options: 'i' } },
+      { name: { $regex: needle, $options: 'i' } },
+      { email: { $regex: needle, $options: 'i' } },
     ];
   }
   if (role && ROLES.includes(role)) filter.role = role;

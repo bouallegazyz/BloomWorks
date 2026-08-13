@@ -36,7 +36,8 @@ import { EASE } from '../../lib/motion.js';
 
 const ModelViewer = lazy(() => import('../../components/Viewers/ModelViewer.jsx'));
 
-const osmEmbed = (lat, lng, zoom = 14) =>
+// `_zoom` est ignore : le cadrage vient du bbox calcule ci-dessous.
+const osmEmbed = (lat, lng, _zoom = 14) =>
   `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.02},${lat - 0.01},${lng + 0.02},${lat + 0.01}&layer=mapnik&marker=${lat},${lng}`;
 
 export default function ProjectDetail() {

@@ -1,5 +1,5 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, normalize, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { env } from '../config/env.js';
 
 export class LocalStorageProvider {
@@ -13,9 +13,27 @@ export class LocalStorageProvider {
     return parts.filter(Boolean).map(String).join('/');
   }
 
+  /**
+   * Chemin absolu correspondant a une cle, garanti a l'interieur de la racine.
+   *
+   * La version precedente comparait avec `startsWith(this.root)`, un test de
+   * prefixe de chaine : avec une racine `/srv/uploads`, la cle
+   * `../uploads-evil/x` resout vers `/srv/uploads-evil/x`, qui commence bien par
+   * `/srv/uploads` et passait donc le controle. On raisonne desormais en
+   * segments de chemin via `relative()`, seule comparaison fiable.
+   */
   absolute(key) {
-    const abs = normalize(join(this.root, key));
-    if (!abs.startsWith(normalize(this.root))) {
+    const candidate = String(key);
+    // Une cle absolue (`/etc/passwd`, `C:\...`, `\\serveur\partage`) ignorerait
+    // simplement la racine lors du join.
+    if (isAbsolute(candidate) || candidate.startsWith('\\\\')) {
+      throw new Error('Chemin de stockage invalide');
+    }
+
+    const abs = resolve(join(this.root, candidate));
+    const rel = relative(this.root, abs);
+    // Hors racine si le chemin relatif remonte (`..`) ou redevient absolu.
+    if (rel === '' || rel.startsWith('..') || isAbsolute(rel)) {
       throw new Error('Chemin de stockage invalide');
     }
     return abs;
@@ -33,7 +51,7 @@ export class LocalStorageProvider {
   }
 
   async getUrl(key) {
-    const publicBase = env.publicBaseUrl?.replace(/\/$/, '');
+    const publicBase = env.publicBaseUrl?.replace(/\/$/, '') ?? '';
     return `${publicBase}/media/${key.split('/').map(encodeURIComponent).join('/')}`;
   }
 }
