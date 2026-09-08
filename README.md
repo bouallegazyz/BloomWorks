@@ -22,50 +22,6 @@ server/
     storage/            LocalStorageProvider, S3Provider, CloudinaryProvider
     types/              enums partagés
     validators/         schémas Zod validés à l'entrée
-```
-
-## Démarrage rapide
-
-Prérequis : Node ≥ 20, MongoDB (local ou Atlas).
-
-```bash
-# 1) dépendances (workspace npm à la racine)
-npm install
-
-# 2) configuration serveur — copier .env.example en server/.env
-#    et définir au minimum JWT_SECRET et MONGODB_URI
-cd server && npm run seed   # données de démo + comptes
-npm run dev                 # API sur http://localhost:4000
-
-# 3) client (autre terminal)
-cd client && npm run dev    # http://localhost:5173
-```
-
-Front : `http://localhost:5173/connexion` · Admin : `http://localhost:5173/admin` (ajouté au menu une fois connecté).
-
-## Configuration
-
-Variables clés (`server/.env`) :
-
-| Variable | Rôle | Défaut |
-| --- | --- | --- |
-| `PORT` | Port de l’API | `4000` |
-| `MONGODB_URI` | URI MongoDB | `mongodb://127.0.0.1:27017/bloomworks` |
-| `JWT_SECRET` | Secret des tokens | vide (avertissement au boot) |
-| `CLIENT_URL` | Origin(s) CORS autorisées | `http://localhost:5173` |
-| `STORAGE_PROVIDER` | `local`, `s3` ou `cloudinary` | `local` |
-| `PUBLIC_BASE_URL` | Domaine public (robots/sitemap) | dérivé de `CLIENT_URL` |
-| `MAP_PROVIDER` | `openstreetmap` ou `mapbox` | `openstreetmap` |
-
-Côté client, `VITE_API_URL` permet de pointer l’API si elle n’est pas servie en proxy (voir `client/vite.config.js`).
-
-## Commandes
-
-```bash
-npm run dev      # API (--watch)
-npm run seed     # régénère les données de démonstration
-npm run build    # client : build de production dans client/dist
-```
 
 ## API (aperçu)
 
