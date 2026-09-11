@@ -1,42 +1,43 @@
 # Bloomworks
 
-Plateforme de présentation de projets urbains et immobiliers — vitrine publique élégante + espace de gestion professionnel (admin & designers).
+A showcase platform for urban development and real estate projects — an elegant public-facing site + a professional management area (admins & designers).
 
-Stack : **React 18 (Vite, JS)** côté client, **Node / Express / MongoDB (Mongoose)** côté serveur, storage local ou S3/Cloudinary, cartographie OpenStreetMap ou Mapbox.
+Stack: **React 18 (Vite, JS)** on the client, **Node / Express / MongoDB (Mongoose)** on the server, local or S3/Cloudinary storage, OpenStreetMap or Mapbox for maps.
 
 ## Structure
 
 ```
-client/                 interface (Vite + React, code splitting par page)
+client/                 user interface (Vite + React, per-page code splitting)
 server/
-  scripts/seed.js       jeu de données de démonstration
+  scripts/seed.js       demo dataset
   src/
-    config/             env (dotenv), connexion Mongo
-    controllers/        logique métier
-    middleware/         auth, rôles, upload, rate-limit, erreurs
-    models/             schémas Mongoose (Project, Design, Model3D, Gallery,
+    config/             env (dotenv), Mongo connection
+    controllers/        business logic
+    middleware/         auth, roles, upload, rate limiting, errors
+    models/             Mongoose schemas (Project, Design, Model3D, Gallery,
                         Interior, VirtualTour, Technology, Amenity,
                         Document, Comment, User, Location, Annotation)
-    routes/             API REST + robots.txt / sitemap.xml
-    services/           auth (jwt), storage, cartes
+    routes/             REST API + robots.txt / sitemap.xml
+    services/           auth (JWT), storage, maps
     storage/            LocalStorageProvider, S3Provider, CloudinaryProvider
-    types/              enums partagés
-    validators/         schémas Zod validés à l'entrée
+    types/              shared enums
+    validators/         Zod schemas for input validation
+```
 
-## API (aperçu)
+## API (overview)
 
 - `POST /api/auth/login` · `POST /api/auth/refresh` · `POST /api/auth/logout`
 - `GET  /api/projects` (admin) · `GET /api/projects/dashboard` (admin) · `POST/PUT/DELETE /api/projects/:id` (admin)
-- `GET  /api/public/projects` · `GET /api/public/projects/:slug` (vitrine publique)
+- `GET  /api/public/projects` · `GET /api/public/projects/:slug` (public showcase)
 - `GET/POST/PUT/DELETE /api/users` (admin)
 - `POST /api/media/{image|model|plan|video|document}` (upload, admin/designer) → `{ media: { key, url, name, mime, size } }`
 - `GET /sitemap.xml` · `GET /robots.txt`
 
-L’authentification utilise un cookie `bloomworks_refresh` (httpOnly) + un `accessToken` JWT court ; le client l’envoie via `Authorization: Bearer` ou `x-admin-token`, et `/refresh` renouvelle la session si nécessaire.
+Authentication uses an httpOnly `bloomworks_refresh` cookie + a short-lived JWT `accessToken`; the client sends it via `Authorization: Bearer` or `x-admin-token`, and `/refresh` renews the session when needed.
 
-## Sécurité
+## Security
 
-- Validation Zod sur toutes les entrées, rate-limiting sur `/api` et `/auth/login`
-- Helmet + CORS restreint à `CLIENT_URL`
-- Mots de passe hachés (bcrypt), clés de fichiers générées (`nanoid`), types MIME filtrés par scope d’upload
-- Suppression d’un projet : nettoyage des médias en storage + des données liées
+- Zod validation on all inputs, rate limiting on `/api` and `/auth/login`
+- Helmet + CORS restricted to `CLIENT_URL`
+- Passwords hashed with bcrypt, generated file keys (`nanoid`), MIME types filtered by upload scope
+- Project deletion: cleanup of stored media and related data
