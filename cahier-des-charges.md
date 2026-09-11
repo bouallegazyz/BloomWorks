@@ -1,59 +1,59 @@
-# CAHIER DES CHARGES — PLATEFORME DE GESTION ET DE VISUALISATION DE PROJETS URBAINS
+# SPECIFICATIONS — URBAN PROJECT MANAGEMENT AND VISUALIZATION PLATFORM
 
-## 1. CONTEXTE DU PROJET
+## 1. PROJECT CONTEXT
 
-Je veux développer une plateforme web moderne et premium permettant de présenter, gérer et visualiser des projets urbains et immobiliers.
+I want to develop a modern, premium web platform for presenting, managing, and visualizing urban and real estate projects.
 
-La plateforme doit permettre à un administrateur de créer des projets urbains, d'ajouter toutes les informations nécessaires, d'importer des modèles 3D, des plans, des images et des visites 360°, puis de publier une page publique immersive permettant aux visiteurs de découvrir le projet.
+The platform must allow an administrator to create urban projects, add all the necessary information, import 3D models, plans, images, and 360° tours, and then publish an immersive public page where visitors can discover the project.
 
-L'expérience utilisateur doit être moderne, minimaliste, premium et fortement orientée vers la visualisation.
+The user experience must be modern, minimalist, premium, and strongly focused on visualization.
 
-Le design doit s'inspirer des sites d'agences digitales haut de gamme comme Vinode, avec :
+The design should draw inspiration from high-end digital agency websites such as Vinode, with:
 
-* grandes typographies ;
-* beaucoup d'espace ;
-* animations fluides ;
-* transitions élégantes ;
-* micro-interactions ;
-* sections immersives ;
-* cartes modernes ;
-* images et modèles 3D mis en avant ;
-* navigation simple ;
+* large typography;
+* generous whitespace;
+* smooth animations;
+* elegant transitions;
+* micro-interactions;
+* immersive sections;
+* modern cards;
+* prominently featured images and 3D models;
+* simple navigation;
 * responsive design.
 
-NE PAS copier le design ou le code d'un site existant. S'inspirer uniquement des principes visuels et UX.
+DO NOT copy the design or code of an existing website. Draw inspiration only from its visual and UX principles.
 
 ---
 
-# 2. OBJECTIFS
+# 2. OBJECTIVES
 
-La plateforme doit permettre de :
+The platform must make it possible to:
 
-1. gérer les projets urbains ;
-2. gérer les designs et modèles 3D ;
-3. gérer plusieurs versions d'un même design ;
-4. présenter les projets sur une page publique ;
-5. afficher une carte interactive ;
-6. afficher les commodités autour du projet ;
-7. présenter les intérieurs ;
-8. afficher des visites virtuelles 360° ;
-9. présenter les matériaux et technologies de construction ;
-10. gérer les documents techniques ;
-11. permettre aux designers de travailler sur les projets ;
-12. permettre aux administrateurs de valider ou demander des modifications ;
-13. offrir une expérience 3D interactive.
+1. manage urban projects;
+2. manage designs and 3D models;
+3. manage multiple versions of the same design;
+4. showcase projects on a public page;
+5. display an interactive map;
+6. display the amenities around the project;
+7. showcase interiors;
+8. display 360° virtual tours;
+9. present construction materials and technologies;
+10. manage technical documents;
+11. allow designers to work on projects;
+12. allow administrators to approve designs or request changes;
+13. provide an interactive 3D experience.
 
 ---
 
-# 3. STACK TECHNIQUE
+# 3. TECH STACK
 
-Utiliser cette stack sauf raison technique sérieuse de faire autrement.
+Use this stack unless there is a serious technical reason to do otherwise.
 
 ## Frontend
 
 * React
 * Vite
-* javaScript
+* JavaScript
 * Tailwind CSS
 * React Router
 * Three.js
@@ -62,7 +62,7 @@ Utiliser cette stack sauf raison technique sérieuse de faire autrement.
 * Framer Motion
 * React Hook Form
 * Zod
-* CORS(cross orign resource sharing)
+* CORS (Cross-Origin Resource Sharing)
 
 ## Backend
 
@@ -74,42 +74,42 @@ Utiliser cette stack sauf raison technique sérieuse de faire autrement.
 * JWT
 * bcrypt
 
-## Stockage
+## Storage
 
-Utiliser un système de stockage externe pour :
+Use an external storage system for:
 
-* modèles 3D ;
-* images ;
-* vidéos ;
-* fichiers PDF ;
-* plans ;
+* 3D models;
+* images;
+* videos;
+* PDF files;
+* plans;
 * documents.
 
-Ne jamais stocker les gros fichiers binaires directement dans MongoDB.
+Never store large binary files directly in MongoDB.
 
-Prévoir une abstraction de stockage afin de pouvoir utiliser :
+Provide a storage abstraction so that any of the following can be used:
 
-* Cloudinary ;
-* AWS S3 ;
-* ou un autre stockage compatible S3.
+* Cloudinary;
+* AWS S3;
+* or another S3-compatible storage service.
 
-## Cartographie
+## Mapping
 
-Prévoir une architecture compatible avec :
+Design an architecture compatible with:
 
-* Mapbox ;
-* OpenStreetMap ;
-* ou Google Maps.
+* Mapbox;
+* OpenStreetMap;
+* or Google Maps.
 
-Créer une abstraction MapProvider afin de pouvoir changer de fournisseur facilement.
+Create a MapProvider abstraction so the provider can be switched easily.
 
 ---
 
-# 4. ARCHITECTURE DU PROJET
+# 4. PROJECT ARCHITECTURE
 
-Créer une architecture propre et scalable.
+Create a clean, scalable architecture.
 
-Structure recommandée :
+Recommended structure:
 
 ```text
 project/
@@ -146,82 +146,82 @@ project/
 └── package.json
 ```
 
-Séparer clairement frontend et backend.
+Clearly separate frontend and backend.
 
-Utiliser TypeScript partout.
+Use TypeScript everywhere.
 
 ---
 
-# 5. RÔLES UTILISATEURS
+# 5. USER ROLES
 
-Prévoir trois rôles principaux.
+Provide three main roles.
 
 ## ADMIN
 
-L'administrateur peut :
+The administrator can:
 
-* créer un projet ;
-* modifier un projet ;
-* supprimer un projet ;
-* publier/dépublier un projet ;
-* gérer les utilisateurs ;
-* ajouter des designers ;
-* assigner des projets ;
-* importer des modèles 3D ;
-* gérer les versions ;
-* ajouter des images ;
-* ajouter des documents ;
-* gérer la localisation ;
-* gérer les points d'intérêt ;
-* ajouter les technologies de construction ;
-* gérer les visites 360° ;
-* valider les designs ;
-* demander des modifications.
+* create a project;
+* edit a project;
+* delete a project;
+* publish/unpublish a project;
+* manage users;
+* add designers;
+* assign projects;
+* import 3D models;
+* manage versions;
+* add images;
+* add documents;
+* manage the location;
+* manage points of interest;
+* add construction technologies;
+* manage 360° tours;
+* approve designs;
+* request changes.
 
 ## DESIGNER
 
-Le designer peut :
+The designer can:
 
-* voir les projets qui lui sont assignés ;
-* consulter les informations du projet ;
-* télécharger les fichiers nécessaires ;
-* uploader des designs ;
-* uploader des modèles 3D ;
-* créer une nouvelle version ;
-* ajouter des commentaires ;
-* consulter les retours de l'administrateur.
+* view the projects assigned to them;
+* view project information;
+* download the necessary files;
+* upload designs;
+* upload 3D models;
+* create a new version;
+* add comments;
+* view the administrator's feedback.
 
-Il ne peut pas supprimer ou publier définitivement un projet.
+They cannot delete or permanently publish a project.
 
-## CLIENT / VISITEUR
+## CLIENT / VISITOR
 
-Le visiteur peut :
+The visitor can:
 
-* consulter les projets publiés ;
-* voir les informations générales ;
-* consulter la localisation ;
-* explorer le modèle 3D ;
-* consulter les images ;
-* consulter les intérieurs ;
-* lancer une visite 360° ;
-* consulter les caractéristiques techniques ;
-* consulter les documents publics.
+* browse published projects;
+* view general information;
+* view the location;
+* explore the 3D model;
+* view images;
+* view interiors;
+* launch a 360° tour;
+* view technical specifications;
+* view public documents.
 
 ---
 
-# 6. AUTHENTIFICATION
+# 6. AUTHENTICATION
 
-Créer :
+Create:
 
 * Login
 * Logout
-* Session persistante
+* Persistent session
 * JWT
-* Password hashing avec bcrypt
+* Password hashing with bcrypt
 * Protected routes
 * Role-based access control
 
-Routes :
+Routes:
 
 ```text
 POST /api/auth/login
@@ -230,7 +230,7 @@ GET  /api/auth/me
 POST /api/auth/refresh
 ```
 
-Créer un middleware :
+Create middleware:
 
 ```text
 authenticate
@@ -239,11 +239,11 @@ authorize(role)
 
 ---
 
-# 7. DASHBOARD ADMIN
+# 7. ADMIN DASHBOARD
 
-Créer un dashboard premium.
+Create a premium dashboard.
 
-Sidebar :
+Sidebar:
 
 ```text
 Dashboard
@@ -259,27 +259,27 @@ Users
 Settings
 ```
 
-Dashboard principal :
+Main dashboard:
 
-Afficher :
+Display:
 
-* nombre total de projets ;
-* projets en cours ;
-* projets terminés ;
-* projets en attente de validation ;
-* designs à réviser ;
-* designers actifs ;
-* activité récente.
+* total number of projects;
+* projects in progress;
+* completed projects;
+* projects awaiting approval;
+* designs to review;
+* active designers;
+* recent activity.
 
-Ajouter des statistiques visuelles simples.
+Add simple visual statistics.
 
 ---
 
-# 8. GESTION DES PROJETS
+# 8. PROJECT MANAGEMENT
 
-Créer un CRUD complet.
+Create a full CRUD.
 
-Un projet possède :
+A project has:
 
 ```text
 Project
@@ -305,7 +305,7 @@ Project
 └── publishedAt
 ```
 
-Statuts :
+Statuses:
 
 ```text
 DRAFT
@@ -316,7 +316,7 @@ PUBLISHED
 ARCHIVED
 ```
 
-Créer :
+Create:
 
 ```text
 GET    /api/projects
@@ -327,18 +327,18 @@ DELETE /api/projects/:id
 PATCH  /api/projects/:id/publish
 ```
 
-Ajouter :
+Add:
 
-* recherche ;
-* filtres ;
-* tri ;
+* search;
+* filters;
+* sorting;
 * pagination.
 
 ---
 
-# 9. PAGE DE CRÉATION D'UN PROJET
+# 9. PROJECT CREATION PAGE
 
-Créer un formulaire moderne organisé en étapes.
+Create a modern multi-step form.
 
 ## Step 1 — General Information
 
@@ -360,7 +360,7 @@ Créer un formulaire moderne organisé en étapes.
 
 ## Step 3 — Designs
 
-* Models 3D
+* 3D models
 * Plans
 * Renders
 * Versions
@@ -399,57 +399,57 @@ Créer un formulaire moderne organisé en étapes.
 
 ## Step 8 — Publish
 
-Afficher un résumé complet avant publication.
+Display a complete summary before publishing.
 
 ---
 
-# 10. MODULE 3D / DESIGNS
+# 10. 3D MODULE / DESIGNS
 
-C'est une fonctionnalité centrale de la plateforme.
+This is a core feature of the platform.
 
-Supporter principalement :
+Primarily support:
 
 ```text
 .glb
 .gltf
 ```
 
-Prévoir éventuellement :
+Optionally plan for:
 
 ```text
 .obj
 .fbx
 ```
 
-mais ne pas essayer d'afficher directement tous les formats dans le navigateur.
+but do not attempt to render every format directly in the browser.
 
-Le format web principal doit être GLB/GLTF.
+The primary web format must be GLB/glTF.
 
 ---
 
 # 11. 3D VIEWER
 
-Créer un viewer 3D avec :
+Create a 3D viewer with:
 
 * Three.js
 * React Three Fiber
 * Drei
 
-Fonctionnalités :
+Features:
 
-* rotation ;
-* zoom ;
-* pan ;
-* fullscreen ;
-* reset camera ;
-* changement de vue ;
-* éclairage ;
-* environnement ;
-* loading indicator ;
-* gestion des erreurs ;
+* rotation;
+* zoom;
+* pan;
+* fullscreen;
+* camera reset;
+* view switching;
+* lighting;
+* environment;
+* loading indicator;
+* error handling;
 * responsive.
 
-Créer un composant réutilisable :
+Create a reusable component:
 
 ```text
 <ModelViewer
@@ -459,23 +459,23 @@ Créer un composant réutilisable :
 />
 ```
 
-Le viewer doit être performant.
+The viewer must be performant.
 
-Utiliser :
+Use:
 
-* lazy loading ;
-* compression ;
-* Draco si disponible ;
-* optimisation des textures ;
-* suspense/loading states.
+* lazy loading;
+* compression;
+* Draco when available;
+* texture optimization;
+* Suspense/loading states.
 
 ---
 
 # 12. DESIGNS
 
-Un projet peut avoir plusieurs designs.
+A project can have multiple designs.
 
-Exemple :
+Example:
 
 ```text
 Project
@@ -487,7 +487,7 @@ Project
 └── Villa Type B
 ```
 
-Chaque design :
+Each design:
 
 ```text
 Design
@@ -500,7 +500,7 @@ Design
 └── versions[]
 ```
 
-Types :
+Types:
 
 ```text
 MASTERPLAN
@@ -516,9 +516,9 @@ OTHER
 
 # 13. VERSIONING
 
-Créer un système de versions.
+Create a versioning system.
 
-Exemple :
+Example:
 
 ```text
 Villa A
@@ -529,7 +529,7 @@ v1.2 — In Review
 v1.3 — Draft
 ```
 
-Chaque version :
+Each version:
 
 ```text
 DesignVersion
@@ -543,7 +543,7 @@ DesignVersion
 └── approvedAt
 ```
 
-Statuts :
+Statuses:
 
 ```text
 DRAFT
@@ -555,11 +555,11 @@ ARCHIVED
 
 ---
 
-# 14. ANNOTATIONS 3D
+# 14. 3D ANNOTATIONS
 
-Prévoir la possibilité d'ajouter des annotations sur le modèle.
+Provide the ability to add annotations to the model.
 
-Exemples :
+Examples:
 
 ```text
 Triple glazing
@@ -571,7 +571,7 @@ Balcony
 Solar panels
 ```
 
-Une annotation doit contenir :
+An annotation must contain:
 
 ```text
 Annotation
@@ -582,7 +582,7 @@ Annotation
 └── metadata
 ```
 
-Position :
+Position:
 
 ```text
 x
@@ -590,17 +590,17 @@ y
 z
 ```
 
-Dans le viewer :
+In the viewer:
 
-* afficher un marker ;
-* cliquer dessus ;
-* ouvrir une information card.
+* display a marker;
+* click on it;
+* open an information card.
 
 ---
 
-# 15. PLANS 2D
+# 15. 2D PLANS
 
-Permettre l'upload :
+Allow uploads of:
 
 ```text
 PDF
@@ -609,18 +609,18 @@ JPG
 SVG
 ```
 
-Afficher les plans dans une galerie/document viewer.
+Display the plans in a gallery/document viewer.
 
-Informations :
+Information:
 
-* titre ;
-* niveau ;
-* description ;
-* surface ;
-* fichier ;
+* title;
+* floor level;
+* description;
+* area;
+* file;
 * version.
 
-Exemple :
+Example:
 
 ```text
 Ground Floor
@@ -634,9 +634,9 @@ Site Plan
 
 # 16. RENDERS
 
-Créer une galerie premium pour les rendus.
+Create a premium gallery for renders.
 
-Catégories :
+Categories:
 
 ```text
 Exterior
@@ -647,25 +647,25 @@ Landscape
 Detail
 ```
 
-Fonctionnalités :
+Features:
 
-* fullscreen ;
-* lightbox ;
-* navigation ;
-* lazy loading ;
+* fullscreen;
+* lightbox;
+* navigation;
+* lazy loading;
 * captions.
 
 ---
 
-# 17. LOCALISATION INTERACTIVE
+# 17. INTERACTIVE LOCATION
 
-Créer une section :
+Create a section:
 
 # Location, mapped
 
-Afficher une carte interactive.
+Display an interactive map.
 
-Afficher :
+Display:
 
 ```text
 Project
@@ -679,7 +679,7 @@ Pharmacy
 Ring Road
 ```
 
-Chaque amenity possède :
+Each amenity has:
 
 ```text
 Amenity
@@ -693,9 +693,9 @@ Amenity
 └── project
 ```
 
-Calculer automatiquement la distance entre le projet et le point d'intérêt.
+Automatically calculate the distance between the project and each point of interest.
 
-Afficher :
+Display:
 
 ```text
 Forest
@@ -711,27 +711,27 @@ Clinic
 2.1 km
 ```
 
-Ne pas inventer les distances : elles doivent être calculées à partir des coordonnées ou saisies explicitement par l'admin.
+Do not make up distances: they must be calculated from the coordinates or entered explicitly by the admin.
 
 ---
 
-# 18. INTÉRIEURS
+# 18. INTERIORS
 
-Créer :
+Create:
 
 # Interiors
 
-Permettre à l'admin d'ajouter :
+Allow the admin to add:
 
-* salon ;
-* cuisine ;
-* chambre ;
-* salle de bain ;
-* terrasse ;
-* entrée ;
-* espaces communs.
+* living room;
+* kitchen;
+* bedroom;
+* bathroom;
+* terrace;
+* entrance;
+* common areas.
 
-Chaque espace possède :
+Each space has:
 
 ```text
 title
@@ -740,21 +740,21 @@ images[]
 tour360Url
 ```
 
-Créer une galerie premium.
+Create a premium gallery.
 
 ---
 
-# 19. VISITE 360°
+# 19. 360° TOUR
 
-Permettre l'intégration de visites virtuelles.
+Allow virtual tours to be embedded.
 
-Supporter au minimum :
+Support at minimum:
 
-* URL externe ;
-* iframe sécurisé ;
-* panorama 360°.
+* external URL;
+* secure iframe;
+* 360° panorama.
 
-Créer :
+Create:
 
 ```text
 VirtualTour
@@ -766,7 +766,7 @@ VirtualTour
 └── room
 ```
 
-Types :
+Types:
 
 ```text
 EXTERNAL
@@ -774,19 +774,19 @@ PANORAMA
 IFRAME
 ```
 
-Créer un viewer 360° plein écran.
+Create a fullscreen 360° viewer.
 
 ---
 
 # 20. BUILD QUALITY
 
-Créer une section :
+Create a section:
 
 # Interiors & Build Quality
 
-L'administrateur peut ajouter des caractéristiques de construction.
+The administrator can add construction features.
 
-Exemples :
+Examples:
 
 ```text
 Ceramic-block walls
@@ -799,7 +799,7 @@ Solar panels
 Smart home system
 ```
 
-Chaque technologie :
+Each technology:
 
 ```text
 Technology
@@ -811,7 +811,7 @@ Technology
 └── specifications
 ```
 
-Catégories :
+Categories:
 
 ```text
 STRUCTURE
@@ -824,13 +824,13 @@ SMART_HOME
 OTHER
 ```
 
-Présenter les technologies sous forme de cartes premium.
+Present the technologies as premium cards.
 
 ---
 
 # 21. DOCUMENTS
 
-Permettre :
+Allow:
 
 ```text
 PDF
@@ -840,7 +840,7 @@ DWG
 ZIP
 ```
 
-Chaque document :
+Each document:
 
 ```text
 Document
@@ -853,7 +853,7 @@ Document
 └── uploadedBy
 ```
 
-Visibilité :
+Visibility:
 
 ```text
 PUBLIC
@@ -864,11 +864,11 @@ DESIGNER_ONLY
 
 ---
 
-# 22. COMMENTAIRES ET VALIDATION
+# 22. COMMENTS AND APPROVAL
 
-L'administrateur doit pouvoir demander des modifications.
+The administrator must be able to request changes.
 
-Workflow :
+Workflow:
 
 ```text
 Designer uploads version
@@ -876,7 +876,7 @@ Designer uploads version
 Admin reviews
         ↓
 APPROVED
-        ou
+        or
 CHANGES_REQUESTED
         ↓
 Designer modifies
@@ -884,9 +884,9 @@ Designer modifies
 New version
 ```
 
-Ajouter un système de commentaires lié à un design ou une version.
+Add a comment system linked to a design or a version.
 
-Exemple :
+Example:
 
 ```text
 Admin:
@@ -898,11 +898,11 @@ Designer:
 
 ---
 
-# 23. PAGE PUBLIQUE DU PROJET
+# 23. PUBLIC PROJECT PAGE
 
-Créer une expérience immersive.
+Create an immersive experience.
 
-Structure :
+Structure:
 
 ```text
 Hero
@@ -934,96 +934,96 @@ Contact / CTA
 
 # 24. HERO
 
-Hero plein écran.
+Full-screen hero.
 
-Afficher :
+Display:
 
-* grande image ou vidéo ;
-* nom du projet ;
-* localisation ;
-* courte description ;
-* CTA "Explore in 3D".
+* large image or video;
+* project name;
+* location;
+* short description;
+* "Explore in 3D" CTA.
 
-Animations :
+Animations:
 
-* fade in ;
-* reveal ;
+* fade in;
+* reveal;
 * smooth transitions.
 
 ---
 
 # 25. DESIGN SYSTEM
 
-Créer un design system cohérent.
+Create a consistent design system.
 
-Style :
+Style:
 
-* premium ;
-* minimal ;
-* architectural ;
-* élégant ;
-* moderne.
+* premium;
+* minimal;
+* architectural;
+* elegant;
+* modern.
 
-Utiliser :
+Use:
 
-* typographie forte ;
-* grands espaces ;
-* grilles ;
-* bordures fines ;
-* cartes minimalistes ;
-* animations subtiles.
+* bold typography;
+* generous spacing;
+* grids;
+* thin borders;
+* minimalist cards;
+* subtle animations.
 
-Ne pas surcharger l'interface.
+Do not overload the interface.
 
-Éviter :
+Avoid:
 
-* gradients excessifs ;
-* animations inutiles ;
-* couleurs trop nombreuses ;
-* effets flashy.
+* excessive gradients;
+* unnecessary animations;
+* too many colors;
+* flashy effects.
 
 ---
 
-# 26. RESPONSIVE
+# 26. RESPONSIVE DESIGN
 
-Le site doit fonctionner parfaitement sur :
+The site must work flawlessly on:
 
-* mobile ;
-* tablette ;
-* laptop ;
-* desktop ;
-* grands écrans.
+* mobile;
+* tablet;
+* laptop;
+* desktop;
+* large screens.
 
-Le viewer 3D doit être utilisable sur mobile.
+The 3D viewer must be usable on mobile.
 
-Adapter :
+Adapt:
 
-* navigation ;
-* galerie ;
-* cartes ;
-* formulaires ;
-* dashboard ;
-* viewer 3D.
+* navigation;
+* gallery;
+* cards;
+* forms;
+* dashboard;
+* 3D viewer.
 
 ---
 
 # 27. ANIMATIONS
 
-Utiliser Framer Motion.
+Use Framer Motion.
 
-Créer des animations :
+Create animations for:
 
-* page transitions ;
-* reveal on scroll ;
-* image reveal ;
-* hover ;
-* cards ;
-* navigation ;
+* page transitions;
+* reveal on scroll;
+* image reveal;
+* hover;
+* cards;
+* navigation;
 * modals.
 
-Les animations doivent rester rapides et professionnelles.
+Animations must remain fast and professional.
 
-Respecter :
+Respect:
 
 ```text
 prefers-reduced-motion
@@ -1031,9 +1031,9 @@ prefers-reduced-motion
 
 ---
 
-# 28. BASE DE DONNÉES
+# 28. DATABASE
 
-Créer au minimum ces modèles :
+Create at least these models:
 
 ```text
 User
@@ -1052,23 +1052,23 @@ Document
 Comment
 ```
 
-Créer les relations correctement.
+Set up the relationships correctly.
 
-Utiliser des indexes MongoDB pour :
+Use MongoDB indexes for:
 
-* slug ;
-* project status ;
-* user email ;
-* createdAt ;
+* slug;
+* project status;
+* user email;
+* createdAt;
 * project reference.
 
 ---
 
 # 29. API
 
-Créer des endpoints REST propres.
+Create clean REST endpoints.
 
-Exemples :
+Examples:
 
 ```text
 /api/auth
@@ -1096,25 +1096,25 @@ Exemples :
 /api/users
 ```
 
-Valider toutes les données côté serveur.
+Validate all data on the server side.
 
-Ne jamais faire confiance uniquement à la validation frontend.
+Never rely solely on frontend validation.
 
 ---
 
 # 30. UPLOADS
 
-Créer un système d'upload sécurisé.
+Create a secure upload system.
 
-Contrôler :
+Check:
 
-* extension ;
-* MIME type ;
-* taille maximale ;
-* nom de fichier ;
-* utilisateur autorisé.
+* extension;
+* MIME type;
+* maximum size;
+* file name;
+* authorized user.
 
-Créer une abstraction :
+Create an abstraction:
 
 ```text
 StorageService
@@ -1124,27 +1124,27 @@ StorageService
 └── replace()
 ```
 
-Ne pas coupler toute l'application directement à Cloudinary/S3.
+Do not couple the entire application directly to Cloudinary/S3.
 
 ---
 
-# 31. SÉCURITÉ
+# 31. SECURITY
 
-Implémenter :
+Implement:
 
-* JWT ;
-* bcrypt ;
-* RBAC ;
-* validation ;
-* rate limiting ;
-* CORS ;
-* Helmet ;
-* sanitation ;
-* contrôle des uploads ;
-* protection des routes admin ;
-* variables sensibles dans `.env`.
+* JWT;
+* bcrypt;
+* RBAC;
+* validation;
+* rate limiting;
+* CORS;
+* Helmet;
+* sanitization;
+* upload controls;
+* protection of admin routes;
+* sensitive variables in `.env`.
 
-Ne jamais mettre :
+Never commit:
 
 ```text
 JWT_SECRET
@@ -1152,9 +1152,9 @@ DATABASE_URL
 API_KEYS
 ```
 
-dans Git.
+to Git.
 
-Créer :
+Create:
 
 ```text
 .env.example
@@ -1164,19 +1164,19 @@ Créer :
 
 # 32. SEO
 
-Les pages publiques doivent être optimisées pour le référencement.
+Public pages must be optimized for search engines.
 
-Ajouter :
+Add:
 
-* title ;
-* meta description ;
-* Open Graph ;
-* Twitter Card ;
-* canonical URL ;
-* sitemap ;
+* title;
+* meta description;
+* Open Graph;
+* Twitter Card;
+* canonical URL;
+* sitemap;
 * robots.txt.
 
-Les projets doivent avoir des URLs propres :
+Projects must have clean URLs:
 
 ```text
 /projects/project-name
@@ -1186,40 +1186,40 @@ Les projets doivent avoir des URLs propres :
 
 # 33. PERFORMANCE
 
-Priorités :
+Priorities:
 
-1. chargement rapide ;
-2. images optimisées ;
-3. lazy loading ;
-4. code splitting ;
-5. lazy loading du viewer 3D ;
-6. compression des modèles ;
-7. cache ;
+1. fast loading;
+2. optimized images;
+3. lazy loading;
+4. code splitting;
+5. lazy loading of the 3D viewer;
+6. model compression;
+7. caching;
 8. pagination.
 
-Ne pas charger tous les modèles 3D au chargement initial de la page.
+Do not load all 3D models on initial page load.
 
 ---
 
-# 34. ACCESSIBILITÉ
+# 34. ACCESSIBILITY
 
-Respecter :
+Comply with:
 
-* navigation clavier ;
-* contraste ;
-* labels ;
-* alt text ;
-* aria ;
-* focus states ;
+* keyboard navigation;
+* contrast;
+* labels;
+* alt text;
+* ARIA;
+* focus states;
 * reduced motion.
 
 ---
 
-# 35. LOGGING ET ERREURS
+# 35. LOGGING AND ERRORS
 
-Créer une gestion d'erreurs propre.
+Implement clean error handling.
 
-Frontend :
+Frontend:
 
 ```text
 Loading
@@ -1228,35 +1228,35 @@ Error
 Success
 ```
 
-Backend :
+Backend:
 
-* central error handler ;
-* logs ;
-* HTTP status correct ;
-* messages d'erreur propres.
+* central error handler;
+* logs;
+* correct HTTP status codes;
+* clean error messages.
 
-Ne jamais exposer les stack traces en production.
+Never expose stack traces in production.
 
 ---
 
 # 36. SEED DATA
 
-Créer des données de démonstration.
+Create demo data.
 
-Créer au minimum :
+Create at least:
 
 ```text
 1 Admin
 2 Designers
 3 Projects
 5 Designs
-plusieurs versions
-plusieurs amenities
-plusieurs technologies
-plusieurs images
+multiple versions
+multiple amenities
+multiple technologies
+multiple images
 ```
 
-Créer un script :
+Create a script:
 
 ```text
 npm run seed
@@ -1266,41 +1266,41 @@ npm run seed
 
 # 37. TESTS
 
-Créer des tests pour les fonctionnalités importantes :
+Write tests for the key features:
 
-* authentication ;
-* authorization ;
-* project CRUD ;
-* design CRUD ;
-* versioning ;
-* uploads ;
-* publication ;
+* authentication;
+* authorization;
+* project CRUD;
+* design CRUD;
+* versioning;
+* uploads;
+* publishing;
 * API validation.
 
-Créer au minimum quelques tests frontend et backend.
+Write at least a few frontend and backend tests.
 
 ---
 
 # 38. README
 
-Créer un README professionnel comprenant :
+Create a professional README including:
 
-* description ;
-* architecture ;
-* installation ;
-* environnement ;
-* variables `.env` ;
-* lancement frontend ;
-* lancement backend ;
-* MongoDB ;
-* stockage ;
-* carte ;
-* 3D ;
-* seed ;
-* tests ;
-* build production.
+* description;
+* architecture;
+* installation;
+* environment;
+* `.env` variables;
+* running the frontend;
+* running the backend;
+* MongoDB;
+* storage;
+* maps;
+* 3D;
+* seed;
+* tests;
+* production build.
 
-Exemple :
+Example:
 
 ```text
 npm install
@@ -1316,9 +1316,9 @@ npm run build
 
 # 39. ENVIRONMENT VARIABLES
 
-Créer `.env.example`.
+Create `.env.example`.
 
-Prévoir notamment :
+Include in particular:
 
 ```text
 PORT=
@@ -1336,15 +1336,15 @@ MAP_API_KEY=
 
 ---
 
-# 40. PRIORITÉ DE DÉVELOPPEMENT
+# 40. DEVELOPMENT PRIORITIES
 
-NE PAS développer toutes les fonctionnalités simultanément.
+DO NOT develop all features at the same time.
 
-Procéder dans cet ordre :
+Proceed in this order:
 
 ## Phase 1
 
-Initialisation du projet + architecture.
+Project initialization + architecture.
 
 ## Phase 2
 
@@ -1424,119 +1424,119 @@ Tests + security + production preparation.
 
 ---
 
-# 41. RÈGLES IMPORTANTES POUR L'AGENT IA
+# 41. IMPORTANT RULES FOR THE AI AGENT
 
-Tu es un ingénieur logiciel senior.
+You are a senior software engineer.
 
-Avant de coder :
+Before coding:
 
-1. inspecte le repository existant ;
-2. identifie la stack existante ;
-3. ne supprime pas du code fonctionnel sans raison ;
-4. propose une architecture avant les changements majeurs ;
-5. travaille par petites étapes ;
-6. teste chaque fonctionnalité ;
-7. corrige les erreurs avant de continuer ;
-8. ne crée pas de données fictives dans la production ;
-9. ne hardcode pas les secrets ;
-10. réutilise les composants ;
-11. évite la duplication ;
-12. écris du code TypeScript propre ;
-13. garde les composants petits et réutilisables ;
-14. documente les décisions techniques importantes.
+1. inspect the existing repository;
+2. identify the existing stack;
+3. do not delete working code without a good reason;
+4. propose an architecture before making major changes;
+5. work in small steps;
+6. test each feature;
+7. fix errors before moving on;
+8. do not create fake data in production;
+9. do not hardcode secrets;
+10. reuse components;
+11. avoid duplication;
+12. write clean TypeScript code;
+13. keep components small and reusable;
+14. document important technical decisions.
 
-Avant chaque phase, explique brièvement :
+Before each phase, briefly explain:
 
-* ce qui va être développé ;
-* les fichiers concernés ;
-* les dépendances nécessaires ;
-* comment tester.
+* what will be developed;
+* the files involved;
+* the required dependencies;
+* how to test it.
 
-Après chaque phase :
+After each phase:
 
-* lance les tests ;
-* vérifie le build ;
-* corrige les erreurs ;
-* résume les changements.
+* run the tests;
+* check the build;
+* fix errors;
+* summarize the changes.
 
-NE PAS passer à la phase suivante si la phase actuelle ne fonctionne pas.
+DO NOT move on to the next phase if the current phase does not work.
 
 ---
 
-# 42. CRITÈRES D'ACCEPTATION
+# 42. ACCEPTANCE CRITERIA
 
-Le projet est considéré comme fonctionnel lorsque :
+The project is considered functional when:
 
 ### Admin
 
-L'admin peut :
+The admin can:
 
-✓ se connecter
-✓ créer un projet
-✓ modifier un projet
-✓ ajouter une localisation
-✓ ajouter des points d'intérêt
-✓ uploader des images
-✓ uploader un modèle GLB
-✓ visualiser le modèle 3D
-✓ créer plusieurs designs
-✓ créer plusieurs versions
-✓ ajouter des annotations 3D
-✓ ajouter des plans
-✓ ajouter une visite 360°
-✓ ajouter les technologies de construction
-✓ ajouter des documents
-✓ assigner un designer
-✓ demander des modifications
-✓ approuver une version
-✓ publier un projet
+✓ log in
+✓ create a project
+✓ edit a project
+✓ add a location
+✓ add points of interest
+✓ upload images
+✓ upload a GLB model
+✓ view the 3D model
+✓ create multiple designs
+✓ create multiple versions
+✓ add 3D annotations
+✓ add plans
+✓ add a 360° tour
+✓ add construction technologies
+✓ add documents
+✓ assign a designer
+✓ request changes
+✓ approve a version
+✓ publish a project
 
 ### Designer
 
-Le designer peut :
+The designer can:
 
-✓ se connecter
-✓ voir ses projets
-✓ télécharger les documents
-✓ uploader un design
-✓ créer une version
-✓ répondre aux commentaires
-✓ soumettre le design pour validation
+✓ log in
+✓ view their projects
+✓ download documents
+✓ upload a design
+✓ create a version
+✓ reply to comments
+✓ submit the design for approval
 
-### Visiteur
+### Visitor
 
-Le visiteur peut :
+The visitor can:
 
-✓ consulter les projets publiés
-✓ explorer le projet
-✓ consulter la carte
-✓ voir les points d'intérêt
-✓ explorer le modèle 3D
-✓ consulter les designs
-✓ consulter les intérieurs
-✓ lancer la visite 360°
-✓ consulter les technologies
-✓ consulter les documents publics
+✓ browse published projects
+✓ explore the project
+✓ view the map
+✓ see points of interest
+✓ explore the 3D model
+✓ view the designs
+✓ view the interiors
+✓ launch the 360° tour
+✓ view the technologies
+✓ view public documents
 
 ---
 
-# 43. PREMIÈRE ACTION À EFFECTUER
+# 43. FIRST ACTION TO TAKE
 
-NE COMMENCE PAS immédiatement par créer toutes les fonctionnalités.
+DO NOT immediately start building all the features.
 
-Commence par :
+Start by:
 
-1. analyser le repository ;
-2. identifier la stack existante ;
-3. identifier ce qui existe déjà ;
-4. proposer l'architecture cible ;
-5. proposer l'arborescence des fichiers ;
-6. identifier les dépendances manquantes ;
-7. identifier les risques techniques, particulièrement concernant les modèles 3D, les fichiers volumineux et les visites 360° ;
-8. créer un plan d'implémentation par phases.
+1. analyzing the repository;
+2. identifying the existing stack;
+3. identifying what already exists;
+4. proposing the target architecture;
+5. proposing the file tree;
+6. identifying missing dependencies;
+7. identifying technical risks, particularly regarding 3D models, large files, and 360° tours;
+8. creating a phased implementation plan.
 
-Ensuite, commence uniquement par la Phase 1.
+Then, start with Phase 1 only.
 
-Attends que chaque phase soit fonctionnelle avant de passer à la suivante.
+Wait until each phase is working before moving on to the next one.
 
-L'objectif final est d'obtenir une plateforme production-ready, moderne, performante, sécurisée et facilement maintenable.
+The end goal is a production-ready, modern, high-performance, secure, and easily maintainable platform.
